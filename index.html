@@ -1,282 +1,520 @@
+
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  🌐 O MEU SITE — modelo da aula do AMS
-  =====================================================================
-
-  Este arquivo é o seu site inteiro. Ele tem três partes:
-
-    1. O CSS (dentro de <style>): é a ROUPA do site.
-       Cores, letras, tamanhos, cantos arredondados.
-
-    2. O HTML (dentro de <body>): é o ESQUELETO do site.
-       Os títulos, os textos e as listas.
-
-    3. O ROBÔ (dentro de <script>, lá no fim): faz o site se
-       atualizar sozinho quando você muda alguma coisa, sem F5.
-       Não precisa mexer nele.
-
-  Este texto aqui é um COMENTÁRIO: um bilhete para você, que o
-  navegador não mostra na página. No HTML, o comentário começa com
-  os sinais "menor, exclamação, traço, traço" e termina com
-  "traço, traço, maior". No CSS, começa com /* e termina com */.
-
-  🔒 REGRA DE PRIVACIDADE (vale para todo mundo):
-     Este site é PÚBLICO: qualquer pessoa na internet pode ver.
-     Por isso, fale de um INTERESSE seu (hobby, jogo, time, banda...).
-     ✅ Pode: só o seu primeiro nome ou um apelido (e é opcional).
-     ❌ Não pode: foto do seu rosto (nem de colegas), nome da escola,
-        cidade, telefone, e-mail, endereço ou rede social.
-  =====================================================================
--->
 <html lang="pt-BR">
 <head>
-  <!-- "charset" faz os acentos e os emojis aparecerem certinho. -->
-  <meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Esta linha deixa o site bonito no celular (não precisa mexer). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corinthians o maior time do mundo</title>
 
-  <!-- ✏️ TROQUE: o texto que aparece na aba do navegador. -->
-  <title>Eu curto astronomia</title>
+<style>
+li {
+    transition: all 0.3s ease;
+}
 
-  <style>
-    /*
-      ===============================================================
-      🎨 CSS = a ROUPA do site
-      ===============================================================
-      Cada bloco funciona assim:
+li:hover {
+    box-shadow: 0 0 15px #ff0000,
+                0 0 25px #ff0000,
+                0 0 40px #cc0000;
+    transform: scale(1.03);
+    border-color: #ff0000;
+}
+* {
+  box-sizing: border-box;
+}
 
-        quem { propriedade: valor; }
+body {
+  background: linear-gradient(#000000, #333333);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  padding: 24px 16px;
+  margin: 0;
+  min-height: 100vh;
+}
 
-      "quem" diz QUAL parte da página vai mudar (ex.: h1 = o título).
-      Dentro das chaves { } vão as mudanças, uma por linha,
-      sempre terminando com ponto e vírgula ;
+/* CARTÃO */
 
-      Cores podem ser escritas em inglês (red, gold, white...)
-      ou com um código que começa com # (ex.: #ff7a59).
-      Procure "color picker" no Google para achar o código de qualquer cor.
-    */
+main {
+  background: #eeeeee;
+  color: #2b2250;
+  padding: 32px 24px;
+  border-radius: 24px;
+  max-width: 640px;
+  margin: 24px auto;
+  line-height: 1.5;
+}
 
+.emoji {
+  font-size: 80px;
+  text-align: center;
+  margin: 0;
+}
 
-    /* ----- A PÁGINA INTEIRA (o fundo atrás de tudo) ----- */
-    body {
-      /* ✏️ TROQUE: a cor de fundo da página.
-         Aqui é um degradê (uma cor virando outra) de cima para baixo.
-         Quer uma cor só? Apague a linha de baixo e escreva, por exemplo:
-         background: #1b1b3a;                                          */
-      background: linear-gradient(#1b1b3a, #4b2a6b);
+h1 {
+  color: #cc0000;
+  font-size: 40px;
+  text-align: center;
+  margin: 8px 0 16px;
+  line-height: 1.2;
+}
 
-      /* ✏️ TROQUE: o tipo de letra do site todo.
-         Experimente: Verdana, Georgia, "Courier New", "Comic Sans MS",
-         "Trebuchet MS" ou Impact. Se o computador não tiver a primeira,
-         ele usa a próxima da lista.                                    */
-      font-family: "Trebuchet MS", Verdana, sans-serif;
+p {
+  font-size: 20px;
+}
 
-      /* Espaço entre a borda da tela e o cartão. */
-      padding: 24px 16px;
+.subtitulo {
+  color: #cc0000;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 32px 0 12px;
+}
 
-      /* Tira a margem que o navegador põe sozinho. */
-      margin: 0;
+ul {
+  list-style: none;
+  padding: 0;
+}
 
-      /* Faz o fundo cobrir a tela toda, mesmo com pouco texto. */
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
+li {
+  background: #222222;
+  color: white;
+  border-left: 5px solid #cc0000;
+  font-size: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
 
+.rodape {
+  font-size: 16px;
+  text-align: center;
+  opacity: 0.7;
+  margin-top: 32px;
+}
 
-    /* ----- O CARTÃO (a caixa clara no meio, com o conteúdo) ----- */
-    main {
-      /* ✏️ TROQUE: a cor do cartão. */
-      background: #fff8e7;
+/* ESCONDE O CHECKBOX */
 
-      /* ✏️ TROQUE: a cor do texto. */
-      color: #2b2250;
+#gol {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
 
-      /* Espaço entre a borda do cartão e o texto de dentro. */
-      padding: 32px 24px;
+/* BOTÃO */
 
-      /* ✏️ TROQUE: o quanto os cantos são arredondados.
-         0px = cantos retos · 40px = bem redondinho.                    */
-      border-radius: 24px;
+.botao-gol {
+  display: block;
+  width: fit-content;
+  margin: 30px auto;
+  padding: 16px 35px;
+  background: #cc0000;
+  color: white;
+  border: 3px solid #111;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #700000;
+  transition: 0.2s;
+}
 
-      /* Largura máxima do cartão. No celular ele encolhe sozinho. */
-      max-width: 640px;
+.botao-gol:hover {
+  background: #ff0000;
+  transform: scale(1.05);
+}
 
-      /* "auto" nas laterais centraliza o cartão na tela. */
-      margin: 24px auto;
+.botao-gol:active {
+  transform: scale(0.95);
+}
 
-      /* Espaço entre as linhas de texto (deixa mais fácil de ler). */
-      line-height: 1.5;
-    }
+/* PLACAR VISUAL */
 
+.placar {
+  background: #111;
+  color: white;
+  border: 3px solid #cc0000;
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0;
+}
 
-    /* ----- O EMOJI GRANDE lá em cima ----- */
-    .emoji {
-      /* ✏️ TROQUE: o tamanho do emoji. */
-      font-size: 80px;
-      text-align: center;
-      margin: 0;
-    }
+.time {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
 
+.numero {
+  font-size: 35px;
+  font-weight: 900;
+}
 
-    /* ----- O TÍTULO PRINCIPAL (h1) ----- */
-    h1 {
-      /* ✏️ TROQUE: a cor do título. */
-      color: #ff7a59;
+.vs {
+  color: #cc0000;
+  font-size: 18px;
+}
 
-      /* ✏️ TROQUE: o tamanho do título. */
-      font-size: 40px;
+/* TELA DA COMEMORAÇÃO */
 
-      /* center = no meio · left = à esquerda · right = à direita */
-      text-align: center;
-      margin: 8px 0 16px;
+.gol-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #252525, #000000 85%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 9999;
 
-      /* Linhas mais juntinhas quando o título quebra (no celular). */
-      line-height: 1.2;
-    }
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
+/* QUANDO CLICAR NO BOTÃO */
 
-    /* ----- OS PARÁGRAFOS (p) ----- */
-    p {
-      /* ✏️ TROQUE: o tamanho das letras do texto. */
-      font-size: 20px;
-    }
+#gol:checked ~ .gol-overlay {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  animation: fundo 0.4s forwards;
+}
 
+.gol-conteudo {
+  padding: 20px;
+}
 
-    /* ----- OS SUBTÍTULOS ("3 coisas que eu curto", "Quero aprender") ----- */
-    .subtitulo {
-      /* ✏️ TROQUE: a cor dos subtítulos. */
-      color: #6b3fa0;
-      font-size: 24px;
-      font-weight: bold;
-      margin: 32px 0 12px;
-    }
+/* ESCUDO */
 
+.gol-escudo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px red);
+}
 
-    /* ----- A LISTA (ul) ----- */
-    ul {
-      /* Tira as bolinhas da lista: os emojis já fazem esse papel. */
-      list-style: none;
-      padding: 0;
-    }
+/* TEXTO */
 
+.gol-titulo {
+  color: white;
+  font-size: clamp(35px, 9vw, 75px);
+  font-weight: 900;
+  margin: 15px 0;
+  text-shadow: 0 0 15px red, 0 0 35px red;
+}
 
-    /* ----- CADA ITEM DA LISTA (li) ----- */
-    li {
-      /* ✏️ TROQUE: a cor da caixinha de cada item. */
-      background: #ffe3c2;
+.gol-subtitulo {
+  color: #ff2222;
+  font-size: 25px;
+  font-weight: bold;
+}
 
-      font-size: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
+.gol-placar {
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 20px;
+}
 
-      /* Espaço entre um item e outro. */
-      margin-bottom: 10px;
-    }
+/* ANIMAÇÕES */
 
+#gol:checked ~ .gol-overlay .gol-escudo {
+  animation: escudo 1s ease;
+}
 
-    /* ----- O RODAPÉ (a linha pequena no final) ----- */
-    .rodape {
-      font-size: 16px;
-      text-align: center;
-      opacity: 0.7;  /* deixa o texto um pouco mais clarinho */
-      margin-top: 32px;
-    }
-  </style>
+#gol:checked ~ .gol-overlay .gol-titulo {
+  animation: texto 0.8s cubic-bezier(.2, 1.5, .5, 1);
+}
+
+#gol:checked ~ .gol-overlay .gol-subtitulo {
+  animation: surgir 1s 0.5s both;
+}
+
+#gol:checked ~ .gol-overlay .gol-placar {
+  animation: surgir 1s 0.8s both;
+}
+
+@keyframes fundo {
+  from {
+    background: black;
+  }
+
+  to {
+    background: radial-gradient(circle, #252525, #000000 85%);
+  }
+}
+
+@keyframes escudo {
+  0% {
+    transform: scale(0) rotate(-180deg);
+  }
+
+  70% {
+    transform: scale(1.3) rotate(15deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes texto {
+  0% {
+    transform: scale(0.2) rotate(-10deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.2) rotate(3deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FLASH VERMELHO */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: red;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+#gol:checked ~ .flash {
+  animation: flash 0.7s;
+}
+
+@keyframes flash {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+}
+
+/* CONFETES */
+
+.confetes {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confete {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 18px;
+  background: red;
+}
+
+#gol:checked ~ .gol-overlay .confete {
+  animation: cair 3s linear infinite;
+}
+
+.confete:nth-child(1) {
+  left: 10%;
+  background: white;
+  animation-delay: 0.1s;
+}
+
+.confete:nth-child(2) {
+  left: 25%;
+  background: red;
+  animation-delay: 0.5s;
+}
+
+.confete:nth-child(3) {
+  left: 40%;
+  background: white;
+  animation-delay: 0.3s;
+}
+
+.confete:nth-child(4) {
+  left: 60%;
+  background: red;
+  animation-delay: 0.7s;
+}
+
+.confete:nth-child(5) {
+  left: 75%;
+  background: white;
+  animation-delay: 0.2s;
+}
+
+.confete:nth-child(6) {
+  left: 90%;
+  background: red;
+  animation-delay: 0.6s;
+}
+
+@keyframes cair {
+  from {
+    transform: translateY(-20px) rotate(0);
+  }
+
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* BOTÃO FECHAR */
+
+.fechar {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 25px;
+  background: white;
+  color: black;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fechar:hover {
+  background: #dddddd;
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  main {
+    padding: 25px 18px;
+  }
+
+  .numero {
+    font-size: 27px;
+  }
+
+  .time {
+    font-size: 11px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <!--
-    =================================================================
-    🦴 HTML = o ESQUELETO do site
-    =================================================================
-    O HTML é feito de "etiquetas" (tags). Cada parte abre e fecha:
 
-      <p>   abre um parágrafo
-      </p>  fecha o parágrafo (repare na barra /)
+<!-- CONTROLE DA ANIMAÇÃO -->
+<input type="checkbox" id="gol">
 
-    O texto que você vê na página fica ENTRE a abertura e o fechamento.
-    Troque só o texto e tome cuidado para não apagar os < > nem a /.
-  -->
+<main>
 
-  <!-- <main> é o cartão claro do meio. Tudo do site fica aqui dentro. -->
-  <main>
+  <p class="emoji">🦅</p>
 
-    <!-- ✏️ TROQUE: o emoji que combina com o seu interesse.
-         No Windows, aperte a tecla Windows + ponto (.) para abrir os emojis. -->
-    <p class="emoji">🔭</p>
+  <h1>Corinthians o maior time do mundo</h1>
 
-    <!-- ✏️ TROQUE: o título do seu site. <h1> é o título principal. -->
-    <h1>Eu curto astronomia</h1>
+  <p>
+    O maior time do Brasil e do mundo ao lado do Real Madrid.
+  </p>
 
-    <!-- ✏️ TROQUE: uma ou duas frases contando sobre o seu interesse. -->
-    <p>
-      Eu adoro olhar o céu à noite. Gosto de descobrir
-      o nome das estrelas e de imaginar como seria viajar até outro planeta.
-    </p>
+  <p class="subtitulo">3 motivos</p>
 
-    <!-- ✏️ TROQUE: o subtítulo da lista. -->
-    <p class="subtitulo">3 coisas que eu curto</p>
+  <ul>
+    <li>🐦‍⬛ É pai do cheirinho (Flamengo)</li>
+    <li>🏆 Maior campeão mundial</li>
+    <li>👥 Maior torcida do mundo</li>
+  </ul>
 
-    <!-- <ul> é uma lista. Cada <li> é um item dela.
-         ✏️ TROQUE o texto de cada item. Quer mais um item?
-         Copie uma linha inteira de <li> até </li> e cole embaixo. -->
-    <ul>
-      <li>🪐 Ver os anéis de Saturno no telescópio</li>
-      <li>🌑 Acompanhar as fases da Lua</li>
-      <li>🚀 Assistir a lançamentos de foguetes ao vivo</li>
-    </ul>
+  <p class="subtitulo">Quer ser o Corinthians?</p>
 
-    <!-- ✏️ TROQUE: mais uma parte do site, com um subtítulo e um texto. -->
-    <p class="subtitulo">Quero aprender</p>
-    <p>
-      Um dia quero criar um aplicativo que mostra quais planetas
-      dá para ver no céu em cada noite.
-    </p>
+  <p>
+    Flamengo e Palmeiras, mas nunca serão!
+  </p>
 
-    <!-- ✏️ TROQUE: o seu PRIMEIRO NOME ou um apelido. Também pode apagar.
-         🔒 Nada de sobrenome, escola, cidade ou contato. -->
-    <p class="rodape">Feito com HTML e CSS por Astro ✨</p>
+  <div class="placar">
+    <div class="time">CORINTHIANS</div>
 
-  </main>
+    <div class="numero">
+      1 <span class="vs">X</span> 0
+    </div>
 
-  <!--
-    🤖 O ROBÔ QUE ATUALIZA SOZINHO (não precisa mexer nem apagar)
+    <div class="time">flamengo</div>
+  </div>
 
-    Isto é JavaScript, a terceira linguagem da web: ela dá COMPORTAMENTO
-    para a página. De 10 em 10 segundos, o robô pergunta para o GitHub
-    se o seu site mudou. Se mudou, ele recarrega a página sozinho.
-    Assim, depois do commit, é só esperar: não precisa apertar F5.
+  <!-- BOTÃO QUE ATIVA A ANIMAÇÃO -->
+  <label for="gol" class="botao-gol">
+    ⚽ GOL!
+  </label>
 
-    No laboratório o robô fica parado (lá o resultado já muda na hora).
-  -->
-  <script>
-    // Aqui o robô guarda o seu site do jeito que ele está agora.
-    let versaoGuardada = null;
+  <p class="rodape">
+    Feito com HTML e CSS por Youssef ✨
+  </p>
 
-    // A tarefa do robô: buscar o site de novo e comparar.
-    async function conferir() {
-      try {
-        // Pede o site ao GitHub, sem usar a cópia velha do navegador.
-        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
-        const versaoNova = await resposta.text();
+</main>
 
-        if (versaoGuardada === null) {
-          versaoGuardada = versaoNova;   // primeira vez: só guarda
-        } else if (versaoNova !== versaoGuardada) {
-          location.reload();             // mudou: recarrega a página
-        }
-      } catch (erro) {
-        // Sem internet agora? Tudo bem: tenta de novo daqui a pouco.
-      }
-    }
+<!-- TELA DE COMEMORAÇÃO -->
 
-    // Só liga o robô quando o site está no ar (endereço com http).
-    if (location.protocol.startsWith('http')) {
-      conferir();
-      setInterval(conferir, 10000);    // 10000 milissegundos = 10 segundos
-    }
-  </script>
+<div class="gol-overlay">
+
+  <div class="confetes">
+    <div class="confete"></div>
+    <div class="confete"></div>
+    <div class="confete"></div>
+    <div class="confete"></div>
+    <div class="confete"></div>
+    <div class="confete"></div>
+  </div>
+
+  <div class="gol-conteudo">
+
+    <img
+      class="gol-escudo"
+      src="https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png"
+      alt="Escudo do Corinthians"
+    >
+
+    <div class="gol-titulo">
+      GOOOOOOL!
+    </div>
+
+    <div class="gol-subtitulo">
+      É DO TIMÃO! 🖤🤍
+    </div>
+
+    <div class="gol-placar">
+      CORINTHIANS 1 X 0 flamengo
+    </div>
+
+    <!-- FECHA E REINICIA -->
+    <label for="gol" class="fechar">
+      VOLTAR
+    </label>
+
+  </div>
+
+</div>
+
+<div class="flash"></div>
+
 </body>
 </html>
